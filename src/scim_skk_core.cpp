@@ -1224,7 +1224,7 @@ SKKCore::process_key_event (const KeyEvent key)
         commit_converting();
         set_input_mode(INPUT_MODE_DIRECT);
         if (key.code == SCIM_KEY_Return &&
-            (ignore_return ^ (key.mask & SCIM_KEY_ShiftMask != 0))) {
+            (ignore_return ^ ((key.mask & SCIM_KEY_ShiftMask) != 0))) {
             return true;
         }
     }
@@ -1234,7 +1234,7 @@ SKKCore::process_key_event (const KeyEvent key)
         char code = key.get_ascii_code();
         if (key.code == SCIM_KEY_Return || m_learning->m_end_flag) {
             if (key.code == SCIM_KEY_Return &&
-                (ignore_return ^ (key.mask & SCIM_KEY_ShiftMask != 0)))
+                (ignore_return ^ ((key.mask & SCIM_KEY_ShiftMask) != 0)))
                 retval = true;
             if (m_learning->m_commitstr.empty()) {
                 /* learning is canceled */
@@ -1294,7 +1294,7 @@ SKKCore::process_key_event (const KeyEvent key)
     if (m_input_mode == INPUT_MODE_PREEDIT && key.code == SCIM_KEY_Return &&
         !(key.mask & skk_key_mask)) {
         action_kakutei();
-        if (ignore_return ^ (key.mask & SCIM_KEY_ShiftMask != 0)) {
+        if (ignore_return ^ ((key.mask & SCIM_KEY_ShiftMask) != 0)) {
             return true;
         } else {
             return false;

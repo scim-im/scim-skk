@@ -249,6 +249,7 @@ SKKAutomaton::set_period_style (PeriodStyle newstyle)
     m_period_style = newstyle;
     switch(m_period_style) {
     case PERIOD_STYLE_TEN_MARU:
+    default:
         rules = period_rule_ten_maru;
         break;
     case PERIOD_STYLE_COMMA_PERIOD:
