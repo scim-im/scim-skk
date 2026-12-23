@@ -1,8 +1,7 @@
 AM_CPPFLAGS = \
 	-DSCIM_SKK_LOCALEDIR=\"$(datadir)/locale\" \
 	-DSCIM_SKK_DATADIR=\"@SCIM_SKK_DATADIR@\" \
-	-DSCIM_ICONDIR=\"@SCIM_ICONDIR@\"
-INCLUDES	= \
+	-DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
 	-I$(top_builddir) \
 	-I$(top_srcdir) \
 	-I$(top_srcdir)/src 
@@ -46,8 +45,8 @@ skk_la_CXXFLAGS = @SCIM_CFLAGS@ @SCIM_DEBUG_FLAGS@
 skk_la_LDFLAGS = \
 	-avoid-version \
 	-module \
-	-rpath $(moduledir) \
-	@SCIM_LIBS@
+	@LIBTOOL_EXPORT_OPTIONS@
+skk_la_LIBADD = @SCIM_LIBS@ @LTLIBINTL@
 
 
 if SCIM_BUILD_SETUP
@@ -67,18 +66,25 @@ skk_imengine_setup_la_CFLAGS  = @SCIM_GTKUTILS_CFLAGS@ @SCIM_CFLAGS@ @SCIM_DEBUG
 skk_imengine_setup_la_CXXFLAGS= @SCIM_GTKUTILS_CFLAGS@ @SCIM_CFLAGS@ @SCIM_DEBUG_FLAGS@
 
 skk_imengine_setup_la_LDFLAGS = -avoid-version \
-                                -rpath $(setupmoduledir) \
                                 -module \
-                                @LIBTOOL_EXPORT_OPTIONS@ \
-                                @SCIM_GTKUTILS_LIBS@ \
-                                @INTLLIBS@ \
-                                @SCIM_LIBS@
+                                @LIBTOOL_EXPORT_OPTIONS@
+skk_imengine_setup_la_LIBADD = @SCIM_GTKUTILS_LIBS@ @SCIM_LIBS@ @LTLIBINTL@
 
 
-HELP_SCRIPT		= ./help_message_conv.awk
+HELP_SCRIPT		= $(srcdir)/help_message_conv.awk
 HELP_FILE               = scim_skk_help_message.txt
 
-$(HELP_FILE):
-	$(HELP_SCRIPT) $(HELP_FILE).in > $(HELP_FILE)
+EXTRA_DIST		= $(HELP_SCRIPT) $(HELP_FILE).in
+BUILT_SOURCES		= $(HELP_FILE)
 
-scim_skk_imengine.cpp: $(HELP_FILE)
+$(HELP_FILE): $(srcdir)/$(HELP_FILE).in $(HELP_SCRIPT)
+	$(AWK) -f $(HELP_SCRIPT) $(srcdir)/$(HELP_FILE).in > $@
+
+# SCIM loads modules with dlopen(3); the libtool archives are not needed.
+install-data-hook:
+	rm -f $(DESTDIR)$(moduledir)/skk.la
+	rm -f $(DESTDIR)$(setupmoduledir)/skk-imengine-setup.la
+
+uninstall-hook:
+	rm -f $(DESTDIR)$(moduledir)/skk.so
+	rm -f $(DESTDIR)$(setupmoduledir)/skk-imengine-setup.so

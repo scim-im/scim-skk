@@ -1,4 +1,4 @@
-SUBDIRS = intl m4 po  src data
+SUBDIRS = po src data
 
-EXTRA_DIST = README.ja config.rpath
+EXTRA_DIST = README.ja bootstrap
 ACLOCAL_AMFLAGS = -I m4
