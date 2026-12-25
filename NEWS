@@ -1,3 +1,11 @@
+2026-12-25 Tz-Huan Huang <tzhuan@gmail.com> 1.0.0
+* requires scim 1.5.0
+* setup UI ported to GTK 4; the dictionary file chooser stores the
+  chosen file again
+* fix the Shift mask tests and an uninitialized period rule table
+* the bundled intl/ and the skim (KDE 3) setup UI are removed
+* no libtool archives (.la) are installed
+
 scim-skk 0.5.2
 
 Bug fix release.

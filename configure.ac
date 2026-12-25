@@ -1,6 +1,6 @@
 # Process this file with autoconf to produce a configure script.
 AC_PREREQ([2.69])
-AC_INIT([scim-skk], [0.5.3], [https://github.com/scim-im/scim-skk/issues])
+AC_INIT([scim-skk], [1.0.0], [https://github.com/scim-im/scim-skk/issues])
 AC_CONFIG_SRCDIR([src/scim_skk_imengine.cpp])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_AUX_DIR([build-aux])
